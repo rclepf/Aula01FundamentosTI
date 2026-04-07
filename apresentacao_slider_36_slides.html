@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Hardware &amp; Evolução</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+        }
+
+        .slider-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            padding: 40px;
+            position: relative;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1180px;
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 50px;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .text h2 {
+            font-size: 2.55rem;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.08;
+        }
+
+        .text p, .text li {
+            font-size: 1.08rem;
+            line-height: 1.72;
+        }
+
+        .text p + p {
+            margin-top: 14px;
+        }
+
+        .text ul {
+            padding-left: 22px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .text .note {
+            margin-top: 18px;
+            font-weight: 600;
+        }
+
+        .media {
+            position: relative;
+        }
+
+        img {
+            width: 100%;
+            min-height: 360px;
+            max-height: 70vh;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.30);
+            transition: transform 0.5s ease;
+            display: block;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .slide:hover img {
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.16);
+        }
+
+        .black {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .color-1 { background-color: #6200ea; color: #fff; }
+        .color-2 { background-color: #00bfa5; color: #000; }
+        .color-3 { background-color: #ff3d00; color: #fff; }
+        .color-4 { background-color: #2979ff; color: #fff; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        th, td {
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 1rem;
+        }
+
+        th {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .color-2 th, .color-2 td {
+            border-color: rgba(0,0,0,0.18);
+        }
+
+        .color-2 th {
+            background: rgba(255,255,255,0.32);
+        }
+
+        @media (max-width: 980px) {
+            .slide {
+                padding: 28px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .text h2 {
+                font-size: 2rem;
+            }
+
+            img {
+                min-height: 260px;
+                max-height: 320px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .slide {
+                padding: 22px 18px;
+            }
+
+            .text h2 {
+                font-size: 1.72rem;
+            }
+
+            .text p, .text li, th, td {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <section class="slide black" id="slide-1">
+            <div class="content">
+                <div class="text">
+                    <h2>01. Breve História da Computação</h2>
+                    <p>A história da computação remonta a dispositivos mecânicos antigos, como o ábaco, mas ganhou forma moderna no século XIX com Charles Babbage e sua &quot;Máquina Analítica&quot;. Durante a Segunda Guerra Mundial, os computadores eletrônicos emergiram para cálculos balísticos e criptografia. O ENIAC, em 1946, marcou o início da era dos computadores eletrônicos de grande escala. A invenção do transistor em 1947 e do circuito integrado na década de 1950 revolucionou a miniaturização. A partir da década de 1970, a computação pessoal democratizou o acesso, culminando na era digital atual.</p>
+                </div>
+                <div class="media">
+                    <img src="img/babbages-analytical-engine-finally-to-be-built-173-years-v0-2SXKZ_uGP1wL1G1AifAe91gYVNdr1UNfiITUdk7C2Oc.png" alt="Breve História da Computação" loading="lazy">
+                    <div class="badge">Slide 01</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-1" id="slide-2">
+            <div class="content">
+                <div class="text">
+                    <h2>02. Gerações dos Computadores</h2>
+                    <p>1ª Geração (1940-1956): Válvulas eletrônicas - enormes, aqueciam muito, programação em linguagem de máquina.</p>
+                    <p>2ª Geração (1956-1963): Transistores - menores, mais rápidos, confiáveis e econômicos, surgimento das linguagens de alto nível.</p>
+                    <p>3ª Geração (1964-1971): Circuitos integrados - múltiplos transistores em um único chip, minicomputadores surgem.</p>
+                    <p>4ª Geração (1971-atual): Microprocessadores - milhões de transistores em um chip, computadores pessoais, internet.</p>
+                    <p>5ª Geração (emergente): Inteligência artificial, computação quântica, processamento paralelo massivo.</p>
+                </div>
+                <div class="media">
+                    <img src="img/3113.jpg" alt="Gerações dos Computadores" loading="lazy">
+                    <div class="badge">Slide 02</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-3">
+            <div class="content">
+                <div class="text">
+                    <h2>03. Evolução do Tamanho, Capacidade e Velocidade</h2>
+                    <p>Os primeiros computadores ocupavam salas inteiras e pesavam toneladas, como o ENIAC com 30 toneladas. A lei de Moore previu corretamente que o número de transistores dobraria a cada dois anos, mantendo-se válida por décadas. A capacidade de processamento evoluiu de milhares para bilhões de operações por segundo (FLOPS). O armazenamento saltou de alguns kilobytes para terabytes em dispositivos minúsculos. Hoje, um smartphone supera em bilhões de vezes o poder computacional das máquinas que levaram o homem à Lua.</p>
+                </div>
+                <div class="media">
+                    <img src="img/1744232382052.jpg" alt="Evolução do Tamanho, Capacidade e Velocidade" loading="lazy">
+                    <div class="badge">Slide 03</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-2" id="slide-4">
+            <div class="content">
+                <div class="text">
+                    <h2>04. Computadores Pessoais, Notebooks, Celulares, Servidores</h2>
+                    <p>Computadores Pessoais (Desktops): Estacionários, alta capacidade de expansão, ideais para trabalho pesado e gaming.</p>
+                    <p>Notebooks: Portabilidade com bom desempenho, autonomia de bateria, integração de periféricos em um único dispositivo.</p>
+                    <p>Celulares/Smartphones: Computação móvel extrema, conectividade constante, sensores integrados, ecossistema de apps.</p>
+                    <p>Servidores: Processamento de alta disponibilidade, redundância, armazenamento massivo, atendem múltiplos usuários simultaneamente.</p>
+                    <p>Convergência: Todos compartilham os mesmos princípios fundamentais de arquitetura computacional.</p>
+                </div>
+                <div class="media">
+                    <img src="img/Capa-TBR-O-que-e-PC-1060x596.webp" alt="Computadores Pessoais, Notebooks, Celulares, Servidores" loading="lazy">
+                    <div class="badge">Slide 04</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-5">
+            <div class="content">
+                <div class="text">
+                    <h2>05. Conceito de Sistema Computacional</h2>
+                    <p>Um sistema computacional é um conjunto integrado de hardware, software e firmware que trabalham em conjunto para processar dados. O hardware fornece a infraestrutura física necessária para execução de operações. O software (sistemas operacionais e aplicativos) instrui o hardware sobre o que fazer. Os dados são a matéria-prima processada, transformados em informação útil. A interação entre esses elementos cria um ecossistema funcional capaz de resolver problemas complexos.</p>
+                </div>
+                <div class="media">
+                    <img src="img/hardware-e-software-og.webp" alt="Conceito de Sistema Computacional" loading="lazy">
+                    <div class="badge">Slide 05</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-3" id="slide-6">
+            <div class="content">
+                <div class="text">
+                    <h2>06. O que é Hardware</h2>
+                    <p>Hardware é o conjunto de componentes físicos, tangíveis e eletrônicos de um computador. Inclui desde o gabinete até os menores circuitos integrados na placa-mãe. É a parte do sistema que você pode tocar e ver, diferente do software que é intangível. O hardware executa as instruções armazenadas em programas através de sinais elétricos. Sua qualidade e configuração determinam diretamente o desempenho geral do sistema computacional.</p>
+                </div>
+                <div class="media">
+                    <img src="img/hardwareelementosfinal-cke.webp" alt="O que é Hardware" loading="lazy">
+                    <div class="badge">Slide 06</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-7">
+            <div class="content">
+                <div class="text">
+                    <h2>07. Gabinete</h2>
+                    <p>O gabinete é a estrutura física que abriga e protege todos os componentes internos do computador. Fornece suporte mecânico, organização do espaço interno e fixação segura das peças. Possui sistemas de ventilação e refrigeração para dissipar o calor gerado pelos componentes. Inclui painéis frontais com portas de acesso para unidades de armazenamento e conectividade. Disponível em diversos formatos (ATX, micro-ATX, mini-ITX) para diferentes necessidades de espaço e expansão.</p>
+                </div>
+                <div class="media">
+                    <img src="img/D_NQ_NP_2X_964124-MLA99892426145_112025-F.webp" alt="Gabinete" loading="lazy">
+                    <div class="badge">Slide 07</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-4" id="slide-8">
+            <div class="content">
+                <div class="text">
+                    <h2>08. Placa-Mãe</h2>
+                    <p>A placa-mãe é o componente central que interconecta todos os outros elementos do computador. Funciona como o &quot;esqueleto&quot; do sistema, contendo slots, soquetes e barramentos para comunicação. Integra o chipset que controla o fluxo de dados entre processador, memória e periféricos. Determina a compatibilidade de componentes como tipo de processador, memória RAM e placas de expansão. Sua qualidade afeta diretamente a estabilidade, velocidade de comunicação e capacidade de upgrade do sistema.</p>
+                </div>
+                <div class="media">
+                    <img src="img/81p4nj7F2tL._AC_SX679_.jpg" alt="Placa-Mãe" loading="lazy">
+                    <div class="badge">Slide 08</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-9">
+            <div class="content">
+                <div class="text">
+                    <h2>09. Processador (CPU)</h2>
+                    <p>O processador é o &quot;cérebro&quot; do computador, responsável por executar instruções e processar dados. Realiza operações aritméticas, lógicas e de controle através de bilhões de ciclos por segundo. Sua arquitetura determina como instruções são interpretadas e executadas. A performance mede-se em frequência (GHz), núcleos e eficiência por ciclo. É o componente que mais influencia na velocidade de resposta do sistema operacional e aplicações.</p>
+                </div>
+                <div class="media">
+                    <img src="img/O-que-e-um-Processador-e-Como-ele-Funciona-BPV.jpg" alt="Processador (CPU)" loading="lazy">
+                    <div class="badge">Slide 09</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-1" id="slide-10">
+            <div class="content">
+                <div class="text">
+                    <h2>10. Memória RAM</h2>
+                    <p>A RAM (Random Access Memory) é a memória volátil de trabalho do computador, onde dados e programas em execução residem temporariamente. Quanto maior sua capacidade, mais aplicações podem rodar simultaneamente sem lentidão. A frequência da RAM (MHz) determina a velocidade de transferência de dados. É volátil, ou seja, perde todo o conteúdo quando o computador é desligado. Funciona como uma área de trabalho rápida entre o processador e o armazenamento permanente.</p>
+                </div>
+                <div class="media">
+                    <img src="img/ram.jpg" alt="Memória RAM" loading="lazy">
+                    <div class="badge">Slide 10</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-11">
+            <div class="content">
+                <div class="text">
+                    <h2>11. Armazenamento</h2>
+                    <p>O armazenamento é onde dados e programas são guardados permanentemente, mesmo sem energia. Os HDs (Hard Disk Drives) usam discos magnéticos giratórios, oferecendo grande capacidade por custo reduzido. Os SSDs (Solid State Drives) utilizam memória flash, sem partes móveis, proporcionando velocidade superior e maior durabilidade. A velocidade de leitura/escrita afeta diretamente o tempo de boot e carregamento de programas. A tendência atual é a substituição gradual dos HDs por SSDs, especialmente NVMe que usam interface PCIe.</p>
+                </div>
+                <div class="media">
+                    <img src="img/ram.webp" alt="Armazenamento" loading="lazy">
+                    <div class="badge">Slide 11</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-2" id="slide-12">
+            <div class="content">
+                <div class="text">
+                    <h2>12. Fonte de Alimentação</h2>
+                    <p>A fonte converte a energia elétrica da tomada em voltagens adequadas para cada componente do computador. Fornece energia estável e regulada em diferentes tensões (+12V, +5V, +3.3V) necessárias para o funcionamento seguro. Sua potência (medida em Watts) deve ser compatível com o consumo total dos componentes. Fontes de qualidade possuem certificações de eficiência energética (80 Plus) e proteções contra sobrecarga. Uma fonte inadequada pode causar instabilidade, danos aos componentes ou até riscos de segurança.</p>
+                </div>
+                <div class="media">
+                    <img src="img/images (2).jpg" alt="Fonte de Alimentação" loading="lazy">
+                    <div class="badge">Slide 12</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-13">
+            <div class="content">
+                <div class="text">
+                    <h2>13. Periféricos de Entrada</h2>
+                    <p>Periféricos de entrada permitem que o usuário insira dados e comandos no computador. O teclado é o principal dispositivo de entrada textual, com layouts padronizados (QWERTY). O mouse controla o cursor na interface gráfica através de movimentos e cliques. Microfones captam áudio para comunicação e comandos de voz. Webcams e scanners digitalizam imagens, enquanto tablets gráficos permitem entrada de desenhos digitais. Sensores especializados como leitores de digitais e NFC expandem as possibilidades de interação.</p>
+                </div>
+                <div class="media">
+                    <img src="img/Entrada.webp" alt="Periféricos de Entrada" loading="lazy">
+                    <div class="badge">Slide 13</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-3" id="slide-14">
+            <div class="content">
+                <div class="text">
+                    <h2>14. Periféricos de Saída</h2>
+                    <p>Periféricos de saída apresentam os resultados do processamento ao usuário de forma perceptível. Os monitores exibem informações visualmente através de tecnologias LCD, LED ou OLED com resoluções variadas. Impressoras produzem cópias físicas de documentos digitais em papel. Caixas de som e fones de ouvido reproduzem áudio processado pelo sistema. Projetores ampliam a visualização para grupos em apresentações. Alguns dispositivos são de entrada e saída simultânea, como telas touchscreen e headsets com microfone integrado.</p>
+                </div>
+                <div class="media">
+                    <img src="img/Hardware-13-728.webp" alt="Periféricos de Saída" loading="lazy">
+                    <div class="badge">Slide 14</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-15">
+            <div class="content">
+                <div class="text">
+                    <h2>15. Diferença entre Componente Interno e Periférico</h2>
+                    <p>Componentes Internos: São partes essenciais instaladas dentro do gabinete, indispensáveis para o funcionamento básico. Incluem placa-mãe, processador, memória RAM, armazenamento e fonte. Sem eles, o computador simplesmente não opera. São fixos e geralmente exigem conhecimento técnico para instalação ou substituição.</p>
+                    <p>Periféricos: São dispositivos externos conectados para expandir funcionalidades e interação. Conectam-se através de portas USB, HDMI, áudio ou wireless. Podem ser adicionados, removidos ou substituídos facilmente sem desmontar o computador. Oferecem flexibilidade para personalizar o sistema conforme necessidades específicas do usuário.</p>
+                </div>
+                <div class="media">
+                    <img src="img/pc-gamer-gtx-1050-i5-10400f-edicao-especial-completo-kit-normal_620x620+fill_ffffff.webp" loading="lazy">
+                    <div class="badge">Slide 15</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-4" id="slide-16">
+            <div class="content">
+                <div class="text">
+                    <h2>16. Processadores - Tipos</h2>
+                    <p>Existem diversas arquiteturas de processadores para diferentes aplicações. Os x86/x64 da Intel e AMD dominam computadores pessoais e servidores por sua compatibilidade e poder bruto. Os processadores ARM são predominantes em dispositivos móveis por sua eficiência energética, expandindo para laptops. Processadores RISC simplificam instruções para maior eficiência em tarefas específicas. GPUs (Unidades de Processamento Gráfico) são especializadas em processamento paralelo de gráficos e cálculos matemáticos complexos. ASICs e FPGAs oferecem processamento customizado para aplicações específicas como mineração de criptomoedas.</p>
+                </div>
+                <div class="media">
+                    <img src="img/20170223130402.jpg" alt="Processadores - Tipos" loading="lazy">
+                    <div class="badge">Slide 16</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-17">
+            <div class="content">
+                <div class="text">
+                    <h2>17. Processadores - Frequência</h2>
+                    <p>A frequência mede quantos ciclos de processamento a CPU executa por segundo, expressa em gigahertz (GHz). Cada ciclo permite executar operações básicas como buscar, decodificar ou executar instruções. Frequências mais altas geralmente indicam maior velocidade de processamento sequencial. No entanto, eficiência arquitetural também determina performance - um processador mais moderno com menor GHz pode superar um antigo mais veloz. O overclocking permite aumentar frequências além das especificações, mas gera mais calor e consome mais energia.</p>
+                </div>
+                <div class="media">
+                    <img src="img/41d10a74d8d765058de6da72309dd578b9fe9a8b.png" alt="Processadores - Frequência" loading="lazy">
+                    <div class="badge">Slide 17</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-1" id="slide-18">
+            <div class="content">
+                <div class="text">
+                    <h2>18. Processadores - Multitarefas</h2>
+                    <p>A multitarefa é a capacidade de executar múltiplos processos aparentemente simultâneos. Os sistemas operacionais modernos alternam rapidamente entre tarefas dando a impressão de paralelismo real. O processador dedica frações de tempo (time-slicing) a cada aplicativo ativo. A arquitetura de pipeline permite iniciar nova instrução antes de terminar a anterior. Context switching salva e restaura estados de processos, mas tem custo de performance. Sistemas com mais núcleos físicos podem executar verdadeiras multitarefas paralelas.</p>
+                </div>
+                <div class="media">
+                    <img src="img/intel-4.jpg" alt="Processadores - Multitarefas" loading="lazy">
+                    <div class="badge">Slide 18</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-19">
+            <div class="content">
+                <div class="text">
+                    <h2>19. Processadores - Paralelismo</h2>
+                    <p>O paralelismo é a execução simultânea real de múltiplas instruções ou tarefas. Processadores multicore possuem vários núcleos independentes que processam threads simultaneamente. O hyper-threading (Intel) ou SMT (AMD) divide núcleos físicos em virtuais, aumentando throughput. Processamento vetorial (SIMD) executa a mesma operação em múltiplos dados simultaneamente. GPUs exemplificam paralelismo massivo com milhares de núcleos simples. Aplicações otimizadas para paralelismo (renderização, simulações científicas) beneficiam-se enormemente dessa arquitetura.</p>
+                </div>
+                <div class="media">
+                    <img src="img/tbr-processamento-paralelo-1536x864.webp" alt="Processadores - Paralelismo" loading="lazy">
+                    <div class="badge">Slide 19</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-2" id="slide-20">
+            <div class="content">
+                <div class="text">
+                    <h2>20. Memória RAM - Função</h2>
+                    <p>A RAM serve como área de trabalho temporária de alta velocidade entre o processador e o armazenamento permanente. Armazena o sistema operacional em execução, aplicativos abertos e dados sendo manipulados ativamente. Permite acesso aleatório rápido a qualquer endereço de memória, independentemente da posição física. Quando a RAM enche, o sistema usa memória virtual no armazenamento, causando lentidão significativa. Sua velocidade permite que o processador trabalhe sem esperar constantemente pelo armazenamento mais lento.</p>
+                </div>
+                <div class="media">
+                    <img src="img/ram.jpg" alt="Memória RAM - Função" loading="lazy">
+                    <div class="badge">Slide 20</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-21">
+            <div class="content">
+                <div class="text">
+                    <h2>21. Memória RAM - Capacidade</h2>
+                    <p>A capacidade da RAM determina quantos programas e dados podem permanecer em memória simultaneamente. Sistemas básicos funcionam com 4-8 GB para navegação e produtividade leve. Configurações padrão atuais recomendam 16 GB para multitarefa confortável e jogos modernos. Profissionais de edição de vídeo, 3D e máquinas virtuais necessitam 32 GB ou mais. A capacidade insuficiente causa travamentos, lentidão e uso excessivo de memória virtual no disco. O sistema operacional e a placa-mãe impõem limites máximos de RAM suportada.</p>
+                </div>
+                <div class="media">
+                    <img src="img/browsertabs.avif" alt="Memória RAM - Capacidade" loading="lazy">
+                    <div class="badge">Slide 21</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-3" id="slide-22">
+            <div class="content">
+                <div class="text">
+                    <h2>22. Memória RAM - Frequência</h2>
+                    <p>A frequência da RAM (medida em MHz ou MT/s) indica a taxa de transferência de dados entre memória e processador. DDR4 opera tipicamente entre 2133 MHz e 3200 MHz, enquanto DDR5 inicia em 4800 MHz. Frequências mais altas reduzem latência e aumentam a banda de memória disponível. A latência CAS (CL) também afeta performance - números menores significam respostas mais rápidas. O desempenho real depende da sincronização com o controlador de memória do processador. Overclock de memória (XMP/DOCP) pode extrair performance extra em sistemas compatíveis.</p>
+                </div>
+                <div class="media">
+                    <img src="img/2014-05-29-captura-de-tela-14.webp" alt="Memória RAM - Frequência" loading="lazy">
+                    <div class="badge">Slide 22</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-23">
+            <div class="content">
+                <div class="text">
+                    <h2>23. Memória Cache</h2>
+                    <p>A cache é uma memória ultrarrápida e pequena integrada ao processador ou muito próxima a ele. Armazena cópias dos dados mais frequentemente acessados da RAM para reduzir latência. Organiza-se em níveis: L1 (mais rápida e menor), L2 (intermediária) e L3 (maior, compartilhada entre núcleos). Quando o processador encontra dados na cache (cache hit), economiza centenas de ciclos de espera. A hierarquia de cache compensa a diferença de velocidade entre CPU e RAM. Arquiteturas modernas podem incluir até 100 MB de cache L3 em processadores de alta performance.</p>
+                </div>
+                <div class="media">
+                    <img src="img/cache.jpg" alt="Memória Cache" loading="lazy">
+                    <div class="badge">Slide 23</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-4" id="slide-24">
+            <div class="content">
+                <div class="text">
+                    <h2>24. Armazenamento - HD (Hard Disk Drive)</h2>
+                    <p>O HD é um dispositivo de armazenamento magnético não-volátil com discos giratórios e cabeçote de leitura/escrita. Capacidades atuais variam de 500 GB a 18 TB para uso doméstico e empresarial. A velocidade de rotação (5400 ou 7200 RPM para desktops) afeta taxas de transferência e tempo de acesso. O tempo de busca (seek time) é o intervalo para posicionar o cabeçote no setor correto do disco. São econômicos por GB armazenado, ideais para arquivos grandes e backups. São sensíveis a impactos físicos e possuem velocidade limitada pela mecânica de movimento.</p>
+                </div>
+                <div class="media">
+                    <img src="img/hd.jpg" alt="Armazenamento - HD (Hard Disk Drive)" loading="lazy">
+                    <div class="badge">Slide 24</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-25">
+            <div class="content">
+                <div class="text">
+                    <h2>25. Armazenamento - SSD (Solid State Drive)</h2>
+                    <p>O SSD utiliza memória flash NAND sem partes mecânicas móveis, oferecendo velocidade superior e maior resistência. Elimina completamente o tempo de busca mecânico, acessando qualquer dado instantaneamente. Velocidades de leitura/escrita podem ser 5 a 50 vezes superiores aos HDs convencionais. Consome menos energia, gera menos calor e opera silenciosamente. Formatos incluem SATA (2,5&quot;), M.2 e PCIe NVMe, sendo o NVMe o mais rápido. Preços por GB são maiores que HDs, mas a diferença diminui constantemente.</p>
+                </div>
+                <div class="media">
+                    <img src="img/2023_Dysk_SSD_Patriot_P210_2TB.jpg" alt="Armazenamento - SSD (Solid State Drive)" loading="lazy">
+                    <div class="badge">Slide 25</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-1" id="slide-26">
+            <div class="content">
+                <div class="text">
+                    <h2>26. HD vs SSD - Diferenças</h2>
+                    <table>
+                        <tr><th>Aspecto</th><th>HD (Disco Rígido)</th><th>SSD (Estado Sólido)</th></tr>
+                                <tr><td>Velocidade</td><td>80-160 MB/s</td><td>500-7000 MB/s</td></tr>
+                                <tr><td>Tempo de Acesso</td><td>5-10 milissegundos</td><td>0,1 milissegundo</td></tr>
+                                <tr><td>Durabilidade</td><td>Sensível a choques</td><td>Resistente a impactos</td></tr>
+                                <tr><td>Ruído</td><td>Audível (rotação)</td><td>Silencioso</td></tr>
+                                <tr><td>Consumo</td><td>Maior</td><td>Menor</td></tr>
+                                <tr><td>Custo/GB</td><td>Baixo</td><td>Mais alto</td></tr>
+                                <tr><td>Capacidade Máxima</td><td>Até 20 TB</td><td>Até 8 TB (consumer)</td></tr>
+                    </table>
+                    <p class="note">Recomendação: SSD para sistema operacional e programas, HD para armazenamento massivo de arquivos.</p>
+                </div>
+                <div class="media">
+                    <img src="img/hdvsssd.jpg" alt="HD vs SSD - Diferenças" loading="lazy">
+                    <div class="badge">Slide 26</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-27">
+            <div class="content">
+                <div class="text">
+                    <h2>27. Interfaces Físicas - USB</h2>
+                    <p>O USB (Universal Serial Bus) é o padrão mais universal de conectividade para periféricos. Versões evoluíram de USB 1.0 (1,5 Mbps) até USB4 (40 Gbps) com compatibilidade retroativa. O USB-C tornou-se o conector universal reversível, suportando dados, vídeo e energia simultaneamente. O padrão USB PD (Power Delivery) permite carregamento de até 240W em dispositivos compatíveis. É plug-and-play, reconhecendo automaticamente dispositivos conectados. Hubs USB expandem portas disponíveis, embora a banda seja compartilhada entre dispositivos.</p>
+                </div>
+                <div class="media">
+                    <img src="img/positivoinformatica_positivotecnologia_image_337.jpeg" alt="Interfaces Físicas - USB" loading="lazy">
+                    <div class="badge">Slide 27</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-2" id="slide-28">
+            <div class="content">
+                <div class="text">
+                    <h2>28. Interfaces Físicas - Ethernet</h2>
+                    <p>A Ethernet é o padrão cabeado dominante para redes de computadores locais (LAN). Conectores RJ45 são universais em desktops, notebooks, servidores e equipamentos de rede. Velocidades padronizadas incluem Fast Ethernet (100 Mbps), Gigabit (1 Gbps) e 10 Gigabit. Oferece latência menor e maior estabilidade que conexões wireless, ideal para gaming e aplicações críticas. Cabos categorizados (Cat5e, Cat6, Cat6a, Cat7) suportam diferentes velocidades e distâncias. A alimentação via Ethernet (PoE) permite energizar dispositivos como câmeras IP e telefones através do cabo de rede.</p>
+                </div>
+                <div class="media">
+                    <img src="img/net.jpg" alt="Interfaces Físicas - Ethernet" loading="lazy">
+                    <div class="badge">Slide 28</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-29">
+            <div class="content">
+                <div class="text">
+                    <h2>29. Interfaces Físicas - Áudio</h2>
+                    <p>As interfaces de áudio conectam dispositivos de som ao sistema computacional. Conectores de 3,5 mm (P2) são padrão para fones de ouvido e microfones analógicos, com separação de canais (verde para saída, rosa para entrada). Interfaces digitais como HDMI e DisplayPort transmitem áudio junto com vídeo em alta qualidade. O padrão USB Audio substitui conectores analógicos em muitos dispositivos modernos. Placas de som dedicadas oferecem conversão digital-analógica superior e amplificação para fones de alta impedância. Conectores ópticos TOSLINK transmitem áudio digital sem interferência eletromagnética.</p>
+                </div>
+                <div class="media">
+                    <img src="img/conjunto-de-simbolos-sonoros-de-quatro_78370-9176.avif" alt="Interfaces Físicas - Áudio" loading="lazy">
+                    <div class="badge">Slide 29</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-3" id="slide-30">
+            <div class="content">
+                <div class="text">
+                    <h2>30. Protocolos Sem Fio - Wi-Fi</h2>
+                    <p>O Wi-Fi permite conectividade de rede sem fios através de ondas de rádio em frequências específicas. Opera principalmente nas bandas de 2,4 GHz (maior alcance, mais interferência) e 5 GHz (maior velocidade, menor alcance). O Wi-Fi 6 (802.11ax) e Wi-Fi 6E introduzem eficiência em ambientes congestionados e banda de 6 GHz. Velocidades teóricas evoluíram de 11 Mbps (802.11b) para mais de 9,6 Gbps (Wi-Fi 6). Segurança WPA3 protege contra ataques de força bruta e garante privacidade em redes públicas. MIMO e MU-MIMO permitem múltiplas antenas transmitirem dados simultaneamente para vários dispositivos.</p>
+                </div>
+                <div class="media">
+                    <img src="img/wifi.jpg" alt="Protocolos Sem Fio - Wi-Fi" loading="lazy">
+                    <div class="badge">Slide 30</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-31">
+            <div class="content">
+                <div class="text">
+                    <h2>31. Protocolos Sem Fio - Bluetooth</h2>
+                    <p>O Bluetooth é um padrão de comunicação sem fio de curto alcance para dispositivos pessoais. Opera na banda de 2,4 GHz com alcance típico de 10 a 100 metros dependendo da classe. Bluetooth Low Energy (BLE) otimiza consumo para dispositivos IoT e wearables com baterias pequenas. Versões evoluíram de 1.0 (1999) até 5.3, aumentando velocidade, alcance e estabilidade. Emparelhamento simplificado permite conexão automática entre dispositivos previamente vinculados. Aplicações incluem fones sem fio, teclados, mouse, smartwatches, rastreadores de atividade e sistemas de áudio automotivo.</p>
+                </div>
+                <div class="media">
+                    <img src="img/pareamento-bluetooth.webp" alt="Protocolos Sem Fio - Bluetooth" loading="lazy">
+                    <div class="badge">Slide 31</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-4" id="slide-32">
+            <div class="content">
+                <div class="text">
+                    <h2>32. Dispositivos Móveis</h2>
+                    <p>Os dispositivos móveis são computadores portáteis com foco em conectividade e mobilidade. Smartphones combinam telefonia, computação, câmera e GPS em um único dispositivo. Tablets oferecem telas maiores para consumo de mídia e produtividade com interface touch. Smartwatches e wearables estendem funcionalidades do smartphone ao pulso, monitorando saúde e notificações. A arquitetura ARM prioriza eficiência energética para maximizar autonomia de bateria. Sistemas operacionais móveis (iOS, Android) são otimizados para touch e conectividade constante.</p>
+                </div>
+                <div class="media">
+                    <img src="img/iphone-recebe-ios-26-com-traducoes-ao-vivo-e-bateria-inteligente-veja-novidades.webp" alt="Dispositivos Móveis" loading="lazy">
+                    <div class="badge">Slide 32</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-33">
+            <div class="content">
+                <div class="text">
+                    <h2>33. Sensores em Dispositivos Móveis</h2>
+                    <p>Os sensores transformam dispositivos móveis em ferramentas de percepção ambiental contextual. O acelerômetro detecta orientação, movimento e vibração, permitindo rotação automática de tela. O giroscópio mede rotação em três eixos para precisão em jogos e realidade virtual. GPS e GLONASS determinam localização geográfica precisa para navegação e serviços baseados em localização. Sensores de luz ambiente ajustam brilho da tela automaticamente. Biometria (digital, facial, íris) oferece autenticação segura. Sensores de proximidade desligam a tela durante chamadas, magnetômetros funcionam como bússola e barômetros medem altitude.</p>
+                </div>
+                <div class="media">
+                    <img src="img/orientation_axis.png" alt="Sensores em Dispositivos Móveis" loading="lazy">
+                    <div class="badge">Slide 33</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-1" id="slide-34">
+            <div class="content">
+                <div class="text">
+                    <h2>34. Noções de Realidade Aumentada (RA)</h2>
+                    <p>A Realidade Aumentada (RA) sobrepõe elementos digitais ao mundo real visível através de câmeras e telas. Utiliza câmeras, sensores de movimento e processamento para mapear o ambiente e posicionar objetos virtuais. Aplicações incluem navegação com direções sobrepostas à rua, filtros de redes sociais e visualização de móveis em ambientes reais. O ARKit (Apple) e ARCore (Google) são plataformas para desenvolvimento de apps RA em smartphones. Requer processamento gráfico em tempo real e precisão de rastreamento para manter ilusão coerente. Está revolucionando treinamento industrial, manutenção remota assistida e educação interativa.</p>
+                </div>
+                <div class="media">
+                    <img src="img/realidade-aumentada-jogos.webp" alt="Noções de Realidade Aumentada (RA)" loading="lazy">
+                    <div class="badge">Slide 34</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide black" id="slide-35">
+            <div class="content">
+                <div class="text">
+                    <h2>35. Noções de Realidade Virtual (RV)</h2>
+                    <p>A Realidade Virtual (RV) cria ambientes digitais completamente imersivos que substituem a percepção do mundo real. Utiliza headsets com telas duplas (uma para cada olho) criando estereoscopia 3D. O rastreamento de cabeça (head tracking) atualiza a imagem conforme movimentos em 6 graus de liberdade. Controllers com rastreamento espacial permitem interação manual nos ambientes virtuais. Latência mínima (abaixo de 20ms) é crucial para evitar motion sickness (enjoo virtual). Aplicações abrangem gaming imersivo, simulações de treinamento (aviões, cirurgias), terapia e visitas virtuais a locais remotos. Tecnologias como Oculus, HTC Vive e PlayStation VR popularizaram o acesso consumer.</p>
+                </div>
+                <div class="media">
+                    <img src="img/b4d4616c-6b1c-4fe4-8ba8-ccfeee4aa672-istock-655137196_2.webp" alt="Noções de Realidade Virtual (RV)" loading="lazy">
+                    <div class="badge">Slide 35</div>
+                </div>
+            </div>
+        </section>
+        <section class="slide color-2" id="slide-36">
+            <div class="content">
+                <div class="text">
+                    <h2>36. Conclusão</h2>
+                    <p>A computação evoluiu de máquinas gigantes para dispositivos poderosos que cabem no bolso. Entender hardware, desde processadores até sensores, é fundamental para utilizar tecnologia eficientemente. A convergência entre dispositivos tradicionais e móveis cria um ecossistema integrado de computação ubíqua. Interfaces físicas e sem fio conectam esse ecossistema de forma versátil e cada vez mais rápida. Tecnologias imersivas como RA e RV representam a próxima fronteira da interação humano-computador. O domínio desses fundamentos capacita para escolher, configurar e resolver problemas em qualquer ambiente tecnológico.</p>
+                </div>
+                <div class="media">
+                    <img src="https://loremflickr.com/1200/800/future%20technology,%20digital%20transformation,%20innovation?lock=36" alt="Conclusão" loading="lazy">
+                    <div class="badge">Slide 36</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
